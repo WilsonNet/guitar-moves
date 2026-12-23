@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { SOURCES, STEPS } from '../src/lib/fry-scream';
 import { AIR_FLOW, BREATH_IN, BREATH_OUT, breathAt, vibration } from '../src/lib/voice-motion';
-import { CATCH, GAP_SOUNDS, pulses, renderGap, renderVoice, type GapSound, type Voice } from '../src/lib/voice-sound';
+import { CATCH, CHOKE, GAP_SOUNDS, pulses, renderGap, renderVoice, type GapSound, type Voice } from '../src/lib/voice-sound';
 
 const openShare = (mode: Parameters<typeof vibration>[0]): number => {
   let open = 0;
@@ -80,6 +80,26 @@ describe('the sounds of the gap', () => {
     expect(loud(d, CATCH[0] + 0.06, CATCH[1])).toBeLessThan(loud(d, 0.05, 0.25) / 100);
     expect(loud(d, CATCH[1] + 0.05, 1.1)).toBeGreaterThan(0.05);
   });
+});
+
+describe('the sounds of the squeeze', () => {
+  const rate = 16000;
+  const loud = (d: Float32Array, from: number, to: number): number =>
+    Math.sqrt(d.slice(from * rate, to * rate).reduce((sum, v) => sum + v * v, 0) / ((to - from) * rate));
+  /** Sound left between pops, against the pops themselves, in 3 ms slices. Near 0 for a clean creak. */
+  const leak = (d: Float32Array): number => {
+    const slices = Array.from({ length: 330 }, (_, i) => loud(d, 0.3 + i * 0.003, 0.303 + i * 0.003)).sort((x, y) => x - y);
+    return slices[66]! / slices[313]!;
+  };
+  it('a gentle hold is quiet between pops, a loose one hisses', () => {
+    expect(leak(renderGap('held', rate))).toBeLessThan(0.1);
+    expect(leak(renderGap('loose', rate))).toBeGreaterThan(0.2);
+  });
+  it('too much squeeze stops the sound', () => {
+    const d = renderGap('choked', rate);
+    expect(loud(d, CHOKE + 0.1, 1.5)).toBeLessThan(loud(d, 0.1, 0.4) / 50);
+  });
+  it('lets no air through when clamped', () => expect([vibration('tight', 1), AIR_FLOW.tight]).toEqual([0, 0]));
 });
 
 describe('fry scream guide', () => {

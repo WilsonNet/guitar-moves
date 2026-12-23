@@ -111,8 +111,8 @@ function trace(data: Float32Array, from: number, count: number, width: number, h
   return path;
 }
 
-/** The sounds of step 7, one for each way of holding the gap between the folds. */
-export type GapSound = 'open' | 'airy' | 'hum' | 'shut' | 'slide';
+/** The sounds of steps 7 and 9, one for each way of holding the gap between the folds. */
+export type GapSound = 'open' | 'airy' | 'hum' | 'shut' | 'slide' | 'loose' | 'held' | 'choked';
 
 interface Key {
   /** Seconds from the start. */
@@ -135,6 +135,8 @@ interface Phrase {
   readonly seconds: number;
   /** Peak level. A silent breath must stay far quieter than a hum. */
   readonly level: number;
+  /** How uneven the puffs are, 0 to 1. A clear note barely varies, a creak varies a lot. */
+  readonly wobble?: number;
   readonly keys: readonly Key[];
   /** What the folds do and when, so the picture can follow the sound. */
   readonly folds: readonly (readonly [number, FoldMode])[];
@@ -143,10 +145,14 @@ interface Phrase {
 const airy = { hz: 122, buzz: 0.16, air: 0.5, dark: 0, shape: AH };
 const hum = { hz: 122, buzz: 1, air: 0, dark: 1, shape: MM };
 const uh = { hz: 142, buzz: 1, air: 0.01, dark: 0, shape: UH };
+const creak = { hz: 38, buzz: 1, air: 0.004, dark: 0, shape: UH };
 const oh = { hz: 116, buzz: 1, air: 0.01, dark: 0.15, shape: OH };
 
 /** Start and end of the silent catch in "uh-oh", held a little longer than in speech. */
 export const CATCH = [0.32, 0.74] as const;
+
+/** When too much squeeze stops the creak. */
+export const CHOKE = 0.8;
 
 export const GAP_SOUNDS: Record<GapSound, Phrase> = {
   open: { seconds: 2, level: 0.07, folds: [[0, 'open']], keys: [
@@ -167,11 +173,21 @@ export const GAP_SOUNDS: Record<GapSound, Phrase> = {
     { ...airy, t: 0, buzz: 0, air: 0.3 }, { ...airy, t: 0.25 }, { ...airy, t: 0.9 }, { ...hum, t: 1.5 }, { ...hum, t: 2.2 },
     { ...airy, t: 2.8 }, { ...airy, t: 3.3 }, { ...airy, t: 3.6, buzz: 0, air: 0 },
   ] },
+  loose: { seconds: 1.8, level: 0.35, wobble: 0.4, folds: [[0, 'leaky']], keys: [
+    { ...creak, t: 0, buzz: 0, air: 0 }, { ...creak, t: 0.15, buzz: 0.4, air: 0.4 }, { ...creak, t: 1.2, buzz: 0.25, air: 0.4 }, { ...creak, t: 1.8, buzz: 0, air: 0 },
+  ] },
+  held: { seconds: 2.2, level: 0.6, wobble: 0.4, folds: [[0, 'fry']], keys: [
+    { ...creak, t: 0, buzz: 0 }, { ...creak, t: 0.08 }, { ...creak, t: 2 }, { ...creak, t: 2.2, buzz: 0, air: 0 },
+  ] },
+  choked: { seconds: 1.6, level: 0.6, wobble: 0.6, folds: [[0, 'fry'], [CHOKE, 'tight']], keys: [
+    { ...creak, t: 0, buzz: 0 }, { ...creak, t: 0.08 }, { ...creak, t: 0.4, hz: 30 }, { ...creak, t: CHOKE, hz: 14, buzz: 0, air: 0 },
+    { ...creak, t: 1.6, hz: 14, buzz: 0, air: 0 },
+  ] },
 };
 
 /** Like `renderVoice`, but buzz, air and mouth shape change along the way. */
 export function renderGap(sound: GapSound, sampleRate: number): Float32Array<ArrayBuffer> {
-  const { seconds, level, keys } = GAP_SOUNDS[sound];
+  const { seconds, level, keys, wobble = 0.016 } = GAP_SOUNDS[sound];
   const out = new Float32Array(Math.floor(sampleRate * seconds));
   const random = seeded(9176);
   const y1 = [0, 0, 0, 0];
@@ -192,7 +208,7 @@ export function renderGap(sound: GapSound, sampleRate: number): Float32Array<Arr
     if (phase >= 1) {
       phase -= 1;
       // No real voice repeats itself exactly.
-      step = 1 + (random() - 0.5) * 0.016;
+      step = 1 + (random() - 0.5) * wobble;
     }
     // Open for the first part of each cycle, with a sharp close.
     const puff = phase < 0.45 ? 0.35 * Math.sin((Math.PI * phase) / 0.45) : phase < 0.56 ? -1.4 * Math.sin((Math.PI * (phase - 0.45)) / 0.11) : 0;

@@ -28,6 +28,8 @@ export const SOURCES = [
   { id: 'growl-air', text: 'Guzman and others, 2019.', title: 'Aerodynamic Characteristics of Growl Voice and Reinforced Falsetto in Metal Singing', where: 'Journal of Voice 33(5)', url: doi('10.1016/j.jvoice.2018.04.022'), kind: 'Air measurements of 23 metal singers' },
   { id: 'false-air', text: 'Warner and Johnson, 2026.', title: 'Increased Respiratory Drive in Sustained Ventricular Vocal Fold Phonation', where: 'Journal of Voice', url: doi('10.1016/j.jvoice.2026.03.035'), kind: 'Air measurements of 1 singer' },
   { id: 'shape', text: 'Traser and others, 2026.', title: 'Vocal tract configuration and acoustic transfer characteristics in mechanisms of extreme vocal styles', where: 'Journal of the Acoustical Society of America 160(2)', url: doi('10.1121/10.0044898'), kind: 'MRI scans of 1 singer' },
+  { id: 'scream-film', text: 'Traser and others, 2025.', title: 'In vivo insights into irregular voice production as a complex nonlinear system: a case study', where: 'Journal of the Royal Society Interface 22(229)', url: doi('10.1098/rsif.2025.0086'), kind: 'High-speed throat films of 1 metal singer' },
+  { id: 'lyrics', text: 'Olsen, Thompson and Giblin, 2018.', title: 'Listener Expertise Enhances Intelligibility of Vocalizations in Death Metal Music', where: 'Music Perception 35(5)', url: doi('10.1525/mp.2018.35.5.527'), kind: 'Listening test with 64 people' },
   { id: 'years', text: 'Aaen and others, 2024.', title: 'Extreme Vocals: A Retrospective Longitudinal Study of Vocal Health in 20 Professional Singers', where: 'Journal of Voice 38(6)', url: doi('10.1016/j.jvoice.2022.05.002'), kind: '20 professionals examined twice, 14 years apart' },
   { id: 'rock', text: 'Guzman and others, 2013.', title: 'Laryngoscopic, Acoustic, Perceptual, and Functional Assessment of Voice in Rock Singers', where: 'Folia Phoniatrica et Logopaedica 65(5)', url: doi('10.1159/000357707'), kind: 'Exams of 21 rock and 18 pop singers' },
   { id: 'angry', text: 'Perta and others, 2026.', title: 'MRI and acoustic study of angry screaming versus trained belting with vocal health implications', where: 'JASA Express Letters 6(6)', url: doi('10.1121/10.0044161'), kind: 'MRI scans of 1 person' },
@@ -36,6 +38,7 @@ export const SOURCES = [
   { id: 'coach-fry', text: 'Nordström, 2025.', title: 'The ultimate guide to fry screams', where: 'deathdoom.com', url: 'https://deathdoom.com/blog/vocals/the-ultimate-guide-to-fry-screams/', kind: 'A singer’s advice, not a study' },
   { id: 'coach-anatomy', text: 'Smith, undated.', title: 'Screaming Anatomy 101', where: 'Jacob Burton Studios', url: 'https://jacobburtonstudios.com/blog/screaming-anatomy-101/', kind: 'A voice studio’s advice, not a study' },
   { id: 'coach-beginner', text: 'Ross M., 2025.', title: 'How to Scream Sing (without Hurting Your Throat!)', where: 'Music Strive', url: 'https://musicstrive.com/how-to-scream-sing', kind: 'Advice article, not a study' },
+  { id: 'coach-squeeze', text: 'Weidenauer, 2021.', title: 'How to Fry Scream', where: 'Sing and Scream', url: 'https://singandscream.com/how-to-fry-scream/', kind: 'A vocal coach’s advice, not a study' },
 ] as const satisfies readonly Source[];
 
 export type SourceId = (typeof SOURCES)[number]['id'];
@@ -56,7 +59,7 @@ export interface Step {
   readonly todo?: readonly string[];
   readonly right?: string;
   readonly wrong?: string;
-  readonly control?: 'glottis' | 'fry' | 'scream' | 'mouth';
+  readonly control?: 'glottis' | 'fry' | 'squeeze' | 'scream' | 'mouth';
   readonly claims: readonly Claim[];
   /** Describes the picture for people who cannot see it. */
   readonly picture: string;
@@ -243,7 +246,7 @@ export const STEPS: readonly Step[] = [
       'Now start straight on the creak, with no note before it.',
     ],
     right: 'You hear separate pops, your throat feels loose, and it takes no effort.',
-    wrong: 'If nothing comes out, you are squeezing. Yawn, sigh, and start again from the lazy “uhhh”.',
+    wrong: 'If nothing comes out, you are squeezing too hard. Yawn, sigh, and start again from the lazy “uhhh”.',
     claims: [
       { text: 'In 20 speakers, normal voice used almost three times as much air as fry. Fry was also lower and much less regular.', sources: ['fry'] },
       { text: 'Coaches start in the same place: a relaxed creak on a gentle “uh” or a low “ah”, with a tiny amount of air.', sources: ['coach-fry', 'coach-beginner'] },
@@ -256,14 +259,46 @@ export const STEPS: readonly Step[] = [
     ] },
   },
   {
+    id: 'squeeze', part: 'Make the sound', title: 'Add a gentle squeeze',
+    text: [
+      'Singers call this compression. It means holding your vocal folds together a little more firmly, so less air slips through. It is the light catch from “uh-oh”, but not fully shut.',
+      'You already use some of it. Fry only works because the folds stay closed most of the time. Now you will learn to turn that hold up and down on purpose.',
+      'Why bother? Too loose, and the creak turns into a breathy hiss that runs out of air. Held well, a small stream of air makes a solid, crackly sound, so you have breath left for the words.',
+      'The hold should be small and deep in the voice box. It is not your neck, your jaw, or your whole throat gripping.',
+    ],
+    words: [['Compression', 'pressing the folds together. Also called glottal compression, because the glottis is the gap you are closing.']],
+    control: 'squeeze',
+    todo: [
+      'Say “uh-oh” quietly and notice the light catch in the middle.',
+      'Start your quiet fry. Let it go breathy on purpose, so you hear air leaking.',
+      'Now bring back a hint of that catch, until the hiss goes and the pops sound clear.',
+      'Go back and forth five times: breathy, clear, breathy, clear. Stay quiet.',
+      'Hold the clear one and slowly say “yeah”. Keep the hold the same while your mouth moves.',
+    ],
+    right: 'The pops get clearer, not louder, and your neck stays soft.',
+    wrong: 'If the sound chokes off, your neck tightens or your face goes red, let go and start again with half as much. More squeeze is not better. Some lessons teach this by bearing down, as if lifting something heavy. Skip that without a teacher beside you.',
+    claims: [
+      { text: 'Throat films of one metal singer link vocal fry to folds that are held together strongly and stay closed for a long part of each cycle.', sources: ['scream-film'] },
+      { text: 'One coach builds the fry scream from rasp, compression and creak. Their meaning of the word is wider than ours: the false folds and the space above them close in too.', sources: ['coach-squeeze'] },
+      { text: 'That coach says some compression keeps the voice steadier when the vowel changes. That may be why people say it helps with words. We found no study that tests it.', sources: ['coach-squeeze'] },
+    ],
+    picture: 'The sliced voice box as the squeeze changes. Too loose, the folds never quite meet and air leaks. Held gently, they pop open briefly. Too tight, the lower pair clamps shut, the upper pair closes in, and no air passes.',
+    caption: 'mode',
+    pose: { ...sliced, upper: 1, mode: 'fry', labels: [
+      { at: 'folds', text: 'Hold gently here', side: 'right', dy: 10 },
+      { at: 'falseFolds', text: 'Do not clamp here', side: 'left', dy: -20 },
+    ] },
+  },
+  {
     id: 'scream', part: 'Make the sound', title: 'Turn the fry into a scream',
     text: [
-      'A fry scream starts from that creak. You keep the loose, crackly feeling and add air a little at a time, until the separate pops blur into one steady rasp.',
+      'Now put the three pieces together. Steady breath: a slow, even stream, which singers call support. Compression: the gentle hold that stops air leaking. Fry: the creak itself.',
+      'You keep the loose, crackly feeling and add air a little at a time, until the separate pops blur into one steady rasp.',
       'Your first one will be small and quiet, and a bit silly. That is correct. On records a microphone makes it huge. Aim for the texture. Leave volume for much later.',
     ],
     control: 'scream',
     todo: [
-      'Take a low breath. Start your fry on “eh”, as in “bed”, quietly.',
+      'Take a low breath. Start your fry on “eh”, as in “bed”, quietly, with the gentle hold from the last step.',
       'Keep the creak and open your mouth a little more, like the start of a yawn.',
       'Let slightly more air through, as if you were whispering to someone across a room.',
       'When the pops turn into a rasp, hold it for 2 seconds. Stop. Take two normal breaths.',
@@ -273,6 +308,7 @@ export const STEPS: readonly Step[] = [
     wrong: 'If it scratches, tickles or makes you cough, stop at once. Go back to quiet fry, and use less air. Never push through it.',
     claims: [
       { text: 'High-speed films of six singers found two families of rough sound. In one, the real folds keep a steady beat and the parts above add roughness. In the other, the real folds themselves shake in a chaotic way and make the noise.', sources: ['highspeed'] },
+      { text: 'In films of one singer’s fry scream, the throat narrowed strongly and the voice box rose. That hid the real folds from the camera, so nobody could see how firmly they closed.', sources: ['scream-film'] },
       { text: 'Rough voices driven by the false folds used two to four times the air of normal voice in one trained singer. Growls also used more air and more pressure.', sources: ['false-air', 'growl-air'] },
       { text: 'Coaches disagree about risk. One article calls fry the safest scream. A voice studio says the opposite, because it works the real folds directly, and tells beginners to get a teacher.', sources: ['coach-beginner', 'coach-anatomy'] },
     ],
@@ -288,6 +324,7 @@ export const STEPS: readonly Step[] = [
     id: 'shape', part: 'Make the sound', title: 'Shape it with your mouth',
     text: [
       'The folds make the rasp. Your mouth decides whether it sounds dark, bright, small or big. You can change the sound a lot without touching your throat, so always try this before you try more force.',
+      'Clear words are made here too. The hold at your folds keeps the rasp steady. Your lips, tongue and jaw still have to form every letter.',
       'Pick a vowel. Watch the mouth and tongue, and listen to the same rasp change.',
     ],
     control: 'mouth',
@@ -295,12 +332,13 @@ export const STEPS: readonly Step[] = [
       'Make your small rasp on “oo”, then “eh”, then “ah”.',
       'Keep the air the same. Move only your lips, jaw and tongue.',
       'Choose the one that feels easiest and practise on that vowel first.',
-      'Add a word: “yeah” is a good one. Then a short line from a song.',
+      'Add a word: “yeah” is a good one. Then a short line from a song. Whisper the line first, with big, lazy mouth shapes, then keep those shapes in the rasp.',
     ],
     right: 'The sound seems to sit in your mouth, not down in your throat.',
     wrong: 'If your jaw or tongue gets stiff, shake it loose, then start with a smaller sound.',
     claims: [
       { text: 'Scans of one professional singer showed a different throat and tongue shape for each kind of rough sound. For a growl, the voice box dropped and the tongue pulled back.', sources: ['shape'] },
+      { text: 'Screamed words are hard to follow, but not hopeless. Asked to pick a growled word out of four, death metal fans got 66% right and other listeners 51%. Guessing would give 25%.', sources: ['lyrics'] },
       { text: 'The vowels and the “in the mouth, not the throat” feeling are a singer’s advice. No study has tested them.', sources: ['coach-fry'] },
     ],
     picture: 'The head from the side, drawn in lines. The mouth opens and the tongue drops as the vowel changes from oo to ah.',
@@ -321,7 +359,7 @@ export const STEPS: readonly Step[] = [
       '2 minutes: low breaths and slow hisses.',
       '2 minutes: hum up and down, easy and quiet.',
       '2 minutes: quiet fry.',
-      '3 minutes: small screams, 2 seconds each, with rests between.',
+      '3 minutes: small screams, 2 seconds each, with rests between. Check that the squeeze stays gentle.',
       '1 minute: hum again. It should feel the same as before. If it does not, skip tomorrow.',
     ],
     right: 'Your speaking voice sounds the same after practice as before.',

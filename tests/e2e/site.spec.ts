@@ -129,6 +129,19 @@ test('step 7 plays each sound, and the folds follow it', async ({ page }) => {
   await expect(caption).toContainText('Buzzing');
 });
 
+test('the squeeze step shows too loose, held and too tight', async ({ page }) => {
+  await page.goto('singing/fry-scream/');
+  await expect(page.locator('.voice-stage[data-state="ready"]')).toBeVisible({ timeout: 20_000 });
+  await page.getByRole('link', { name: 'Add a gentle squeeze' }).click();
+  const caption = page.locator('.stage-caption');
+  await expect(caption).toContainText('Vocal fry');
+  await expect(page.locator('#squeeze').getByRole('button', { name: 'Held gently' })).toHaveAttribute('aria-pressed', 'true');
+  for (const name of ['Too loose', 'Too tight']) {
+    await page.locator('#squeeze').getByRole('button', { name }).click();
+    await expect(caption).toContainText(name);
+  }
+});
+
 test('the AI disclaimer comes before everything else in the article', async ({ page }) => {
   await page.goto('singing/fry-scream/');
   const notice = page.locator('.ai-notice');
@@ -150,5 +163,5 @@ test('the guide still reads without WebGL', async ({ page }) => {
   page.removeAllListeners('console');
   await page.goto('singing/fry-scream/');
   await expect(page.locator('.stage-note')).toContainText('cannot show the 3D picture');
-  await expect(page.locator('.voice-step')).toHaveCount(11);
+  await expect(page.locator('.voice-step')).toHaveCount(12);
 });

@@ -1,5 +1,5 @@
 /** How the vocal folds are being used. */
-export type FoldMode = 'open' | 'airy' | 'hum' | 'shut' | 'fry' | 'scream';
+export type FoldMode = 'open' | 'airy' | 'hum' | 'shut' | 'leaky' | 'fry' | 'tight' | 'scream';
 
 export const BREATH_IN = 4;
 export const BREATH_OUT = 8;
@@ -28,21 +28,25 @@ const noise = (n: number): number => {
 };
 
 /** How far apart the folds rest at the back, 0 to 1, before any vibration. */
-export const RESTING_GAP: Record<FoldMode, number> = { open: 1, airy: 0.3, hum: 0, shut: 0, fry: 0, scream: 0.08 };
+export const RESTING_GAP: Record<FoldMode, number> = { open: 1, airy: 0.3, hum: 0, shut: 0, leaky: 0.16, fry: 0, tight: 0, scream: 0.08 };
 
 /** Relative air speed through the larynx. Fry uses little, the scream a lot. */
-export const AIR_FLOW: Record<FoldMode, number> = { open: 1, airy: 0.9, hum: 0.5, shut: 0, fry: 0.17, scream: 1.1 };
+export const AIR_FLOW: Record<FoldMode, number> = { open: 1, airy: 0.9, hum: 0.5, shut: 0, leaky: 0.6, fry: 0.17, tight: 0, scream: 1.1 };
 
 /** Vibration opening, 0 (touching) to 1, in slow motion. */
 export function vibration(mode: FoldMode, t: number): number {
   switch (mode) {
     case 'open':
     case 'shut':
+    case 'tight':
       return 0;
     case 'airy':
       return 0.3 + 0.3 * Math.sin(t * 9);
     case 'hum':
       return Math.max(0, Math.sin(t * 9));
+    case 'leaky':
+      // Slow like fry, but the folds never quite meet.
+      return 0.22 + 0.16 * Math.sin(t * 4.6);
     case 'fry': {
       // One short pop, then a long closed wait. Each wait is a different length.
       const cycle = 1.35;

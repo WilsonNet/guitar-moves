@@ -424,7 +424,7 @@ export class VoiceStage {
     const p = this.#pose;
     return {
       look: new THREE.Vector3(...p.look), size: new THREE.Vector2(...p.size), turn: p.turn, tilt: p.tilt, body: p.body,
-      cut: p.cut, upper: p.upper, mouth: p.mouth, gap: RESTING_GAP[p.mode], close: p.mode === 'scream' ? 1 : p.mode === 'shut' ? 0.55 : 0,
+      cut: p.cut, upper: p.upper, mouth: p.mouth, gap: RESTING_GAP[p.mode], close: p.mode === 'scream' || p.mode === 'tight' ? 1 : p.mode === 'shut' ? 0.55 : 0,
     };
   }
 
@@ -637,7 +637,7 @@ export class VoiceStage {
     for (const [i, fold] of this.#upper.entries()) {
       fold.update(front, upper, (z) => {
         const reach = Math.sin(Math.PI * clamp((z + 1.15) / 2.3)) ** 0.7;
-        const shiver = close * 0.055 * (Math.sin(t * 17 + z * 5 + i * 2) + Math.sin(t * 27.3 + z * 8 + i));
+        const shiver = (this.#pose.mode === 'tight' ? 0 : close) * 0.055 * (Math.sin(t * 17 + z * 5 + i * 2) + Math.sin(t * 27.3 + z * 8 + i));
         return Math.max(0.03, mix(0.46, 0.17, close) * reach + shiver * reach);
       });
     }
@@ -671,8 +671,8 @@ export class VoiceStage {
     const way = mode === 'open' ? breathing : 1;
     const flow = AIR_FLOW[mode] * 2.3 * way;
     // Fewer specks where less air moves, so fry and scream look as different as they are.
-    this.#foldAir.geometry.setDrawRange(0, Math.round(FOLD_AIR * { open: 0.7, airy: 0.8, hum: 0.6, shut: 0.5, fry: 0.28, scream: 1 }[mode]));
-    const rough = mode === 'scream' ? 1 : mode === 'airy' ? 0.45 : 0.12;
+    this.#foldAir.geometry.setDrawRange(0, Math.round(FOLD_AIR * { open: 0.7, airy: 0.8, hum: 0.6, shut: 0.5, leaky: 0.6, fry: 0.28, tight: 0.5, scream: 1 }[mode]));
+    const rough = mode === 'scream' ? 1 : mode === 'airy' || mode === 'leaky' ? 0.45 : 0.12;
     for (let i = 0; i < FOLD_AIR; i++) {
       const [a, b, c] = [this.#seeds[i * 3]!, this.#seeds[i * 3 + 1]!, this.#seeds[i * 3 + 2]!];
       const z = (b * 2 - 1) * 0.85;

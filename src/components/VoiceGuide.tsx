@@ -9,8 +9,9 @@ import { PauseIcon, PlayIcon, StopIcon } from './icons';
 const GAPS: readonly (readonly [GapSound, string, string])[] = [
   ['open', 'Open', 'silent breath'], ['airy', 'Airy', '“haaa”'], ['hum', 'Buzzing', '“mmm”'], ['shut', 'Shut', '“uh-oh”'], ['slide', 'Slide', '“haaa-mmm-haaa”'],
 ];
+const SQUEEZES: typeof GAPS = [['loose', 'Too loose', 'air leaks'], ['held', 'Held gently', 'clear pops'], ['choked', 'Too tight', 'it chokes off']];
 const MODE_NAMES: Record<FoldMode, string> = {
-  open: 'Open: silent breath', airy: 'Airy: a soft sigh', hum: 'Buzzing: a hum', shut: 'Shut: the catch in “uh-oh”', fry: 'Vocal fry', scream: 'Fry scream',
+  open: 'Open: silent breath', airy: 'Airy: a soft sigh', hum: 'Buzzing: a hum', shut: 'Shut: the catch in “uh-oh”', leaky: 'Too loose: air leaks', fry: 'Vocal fry', tight: 'Too tight: no air gets through', scream: 'Fry scream',
 };
 const VOICE_NAMES: Record<Voice, string> = { hum: 'Hum', fry: 'Vocal fry', scream: 'Fry scream' };
 const VOWELS: readonly (readonly [Vowel, string, number])[] = [['oo', '“oo”', 0.08], ['eh', '“eh”', 0.55], ['ah', '“ah”', 1]];
@@ -81,7 +82,7 @@ export function VoiceGuide({ children }: { children?: React.ReactNode }) {
     if (s.caption === 'breath') {
       const b = breathAt(time);
       text = `Breathe ${b.phase} ${b.count}`;
-    } else if (s.caption === 'mode') text = MODE_NAMES[p.mode] + (p.mode === 'shut' || p.mode === 'open' ? '' : ', in slow motion');
+    } else if (s.caption === 'mode') text = MODE_NAMES[p.mode] + (['shut', 'open', 'tight'].includes(p.mode) ? '' : ', in slow motion');
     if (el.textContent !== text) el.textContent = text;
   }, []);
 
@@ -141,7 +142,7 @@ export function VoiceGuide({ children }: { children?: React.ReactNode }) {
   }, []);
 
   const quiet = useCallback(() => { cues.current.forEach(clearTimeout); cues.current = []; stopSound.current?.(); stopSound.current = null; setSounding(null); }, []);
-  useEffect(() => { setMode(null); setGap('airy'); quiet(); }, [current, quiet]);
+  useEffect(() => { setMode(null); setGap(STEPS[current]!.control === 'squeeze' ? 'held' : 'airy'); quiet(); }, [current, quiet]);
 
   const sound = (key: string, voice: Voice, shape: Vowel = 'ah'): void => {
     const again = sounding === key;
@@ -177,21 +178,25 @@ export function VoiceGuide({ children }: { children?: React.ReactNode }) {
     </div>
   );
 
+  const gapSounds = (label: string, sounds: typeof GAPS, hint: string) => (
+    <div className="sound-compare gap-sounds" role="group" aria-label={label}>
+      {sounds.map(([g, name, say]) => (
+        <button key={g} type="button" aria-pressed={gap === g} onClick={() => playGap(g)}>
+          {sounding === g ? <StopIcon /> : <PlayIcon />}
+          <span>{name} <small>{say}</small></span>
+          <svg viewBox="0 0 320 56" preserveAspectRatio="none" aria-hidden="true"><path d={gapWaveform(g, 320, 56)} /></svg>
+        </button>
+      ))}
+      <p className="hint">{hint}</p>
+    </div>
+  );
+
   const control = (s: Step): React.ReactNode => {
     switch (s.control) {
       case 'glottis':
-        return (
-          <div className="sound-compare gap-sounds" role="group" aria-label="Gap between the folds">
-            {GAPS.map(([g, name, say]) => (
-              <button key={g} type="button" aria-pressed={gap === g} onClick={() => playGap(g)}>
-                {sounding === g ? <StopIcon /> : <PlayIcon />}
-                <span>{name} <small>{say}</small></span>
-                <svg viewBox="0 0 320 56" preserveAspectRatio="none" aria-hidden="true"><path d={gapWaveform(g, 320, 56)} /></svg>
-              </button>
-            ))}
-            <p className="hint">Made by a computer, so they sound a little robotic. The catch in “uh-oh” is held longer than you would say it, so you can hear the silence.</p>
-          </div>
-        );
+        return gapSounds('Gap between the folds', GAPS, 'Made by a computer, so they sound a little robotic. The catch in “uh-oh” is held longer than you would say it, so you can hear the silence.');
+      case 'squeeze':
+        return gapSounds('Amount of squeeze', SQUEEZES, 'Made by a computer to show the difference. Copy the middle one. The last one is only there so you know when to let go.');
       case 'fry': return compare(['hum', 'fry']);
       case 'scream': return compare(['fry', 'scream']);
       case 'mouth':
