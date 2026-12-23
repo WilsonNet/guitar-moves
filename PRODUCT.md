@@ -8,22 +8,23 @@ web
 
 ## Users
 
-Guitarists of every level, guitar in hand, in the middle of practice, study or teaching. Often late at night in low light. They glance at the screen, get the answer, and go back to playing. It began as the author's personal notebook and is shared publicly.
+Two groups. Guitarists of every level, guitar in hand, in the middle of practice, study or teaching. Often late at night in low light. They glance at the screen, get the answer, and go back to playing. And complete beginners at singing, who know none of the words and want to understand their body before they try a technique. It began as the author's personal notebook and is shared publicly.
 
 ## Product Purpose
 
-Guitar theory on the fretboard. The site shows where intervals, scales, arpeggios and chords sit on the neck, and teaches first position through etudes that can be heard and followed. Success: a player finds a shape in any key within seconds, without putting the guitar down for long.
+A music handbook. For guitar, the site shows where intervals, scales, arpeggios and chords sit on the neck, and teaches first position through etudes that can be heard and followed. Success: a player finds a shape in any key within seconds, without putting the guitar down for long. For singing, it explains one technique at a time from zero, and shows what happens inside the body at each step. Success: a beginner can say what each part does, try the exercise safely, and know when to stop.
 
 The site is growing beyond guitar. Singing came first; other instruments are undecided.
 
 ## Positioning
 
-Everything is labelled by its interval distance from a chosen root, and the same neck and the same interval colours carry through scales, chords and etudes.
+Everything is labelled by its interval distance from a chosen root, and the same neck and the same interval colours carry through scales, chords and etudes. The singing guide pairs plain words with its own moving pictures and shows its sources.
 
 ## Operating Context
 
 - Main job (confirmed): quick lookup while practising. The explorer leads; chords and lessons support it.
 - Used one-handed or at arm's length, on a laptop, tablet or phone on a stand.
+- The singing guide is read slowly, step by step, often on a phone.
 - Static site on GitHub Pages deployed from `main`, served under the repository name.
 
 ## Capabilities and Constraints
@@ -36,7 +37,7 @@ Confirmed scope of the rewrite:
 
 - Singing (user decision, 2026-12-23): a fry scream guide for complete beginners who cannot sing. It teaches the anatomy (diaphragm, vocal folds, glottis) and the technique in plain words, with original 3D pictures for each step. Claims about the body cite research; coaching advice is labelled as advice; gaps in the evidence are stated.
 
-Ear and neck drills were offered and not chosen. No accounts, no backend. `/intervals/` and `/first-position-etudes/` are published URLs and must keep working.
+Ear and neck drills were offered and not chosen. No accounts, no backend. `/intervals/`, `/chords/`, `/first-position-etudes/`, `/singing/` and `/singing/fry-scream/` are published URLs and must keep working.
 
 Guitar music is written an octave above sounding pitch. Any audio must transpose accordingly.
 
@@ -56,7 +57,7 @@ Guitar music is written an octave above sounding pitch. Any audio must transpose
 
 ## Product Principles
 
-1. The answer is on the neck: the fretboard is the first thing seen and the largest thing on screen.
+1. The picture leads: on guitar tools the fretboard, in singing guides the body, is the first thing seen and the largest thing on screen.
 2. Technical precision is the beauty: correct spelling, correct pitch, legible labels.
 3. One neck, one colour language, everywhere.
 4. A shape worth finding is worth linking: state lives in the URL.

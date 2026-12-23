@@ -1,6 +1,6 @@
 ---
 name: Wil Handbook
-description: A dark fretboard reference where the wood neck is the interface.
+description: A dark music handbook where the instrument, wood neck or human body, is the interface.
 colors:
   ground: "#11151f"
   header: "#181d2a"
@@ -157,16 +157,16 @@ components:
 
 **Creative North Star: "The Practice Neck"**
 
-The fretboard is the interface. A dark wood neck spans the page, round labelled notes sit on its strings, and everything else is quiet equipment around it: a title that names what is shown, a row of roots, a play button. It is the familiar fretboard app played straight, with a red root and blue notes, made carefully enough to read from arm's length in a dim room.
+The instrument is the interface. On guitar pages that is the fretboard; in the singing guide it is the body (see Voice Figure). A dark wood neck spans the page, round labelled notes sit on its strings, and everything else is quiet equipment around it: a title that names what is shown, a row of roots, a play button. It is the familiar fretboard app played straight, with a red root and blue notes, made carefully enough to read from arm's length in a dim room.
 
 The page is always dark. Blue-black surfaces carry the controls, and the wood, nut, frets and strings are the only warm, material things on screen. That contrast is what makes the neck the first thing seen. The cosmic reference behind the project survives only as the blue-black ground and the blue itself; the build has no stars, nebulae or other space imagery.
 
 **Key Characteristics:**
-- One full-width wood neck leads every tool; controls stay flat and cool around it.
+- One full-width wood neck leads every guitar tool, and one 3D body leads the singing guide; controls stay flat and cool around it.
 - Red marks the root, blue marks other notes, and every note carries its label.
 - One typeface, Figtree, at sizes legible from arm's length.
 - Large flat controls, separated by tone rather than outline or shadow.
-- Motion confirms a state change and nothing more.
+- Interface motion confirms a state change and nothing more. Only the voice figure moves on its own, because movement is its subject.
 
 ## Colors
 
@@ -204,7 +204,7 @@ The other interval families. By default they all take blue; the "Colour all" vie
 
 **The Label Always Rule.** Colour never identifies an interval alone. Every note on the neck shows its interval or note name.
 
-**The Warm Neck Rule.** Warm colour belongs to the instrument. Page surfaces and controls stay blue-black.
+**The Warm Neck Rule.** Warm colour belongs to the instrument: the neck, or the working parts of the voice figure. Page surfaces and controls stay blue-black.
 
 ## Typography
 
@@ -280,7 +280,7 @@ An 8px `control` track with 4px padding holding 40px segments. The selected segm
 A 24px box with 6px corners and a 2px slate border (#66718c) on `control`, inside a 48px-tall label. Hover lifts the border to `muted`. Checked, it fills with `blue` and shows a white tick.
 
 ### Navigation
-A 72px `header` bar with the name, three links and an optional tuning menu. Links are `muted` and turn to `text` on hover. The current page has an `edge` fill.
+A 72px `header` bar with the name, four links (Neck, Chords, Etudes, Singing) and an optional tuning menu. Links are `muted` and turn to `text` on hover. The current page has an `edge` fill.
 
 ### Interval Chips
 A note swatch beside its note name and interval name, 56px tall on `control`. On the neck page a chip is a toggle that hides its interval: when off, the text turns `muted` and the swatch becomes a hollow 2px `edge` ring. On the chord page chips are static.

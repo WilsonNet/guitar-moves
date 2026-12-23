@@ -22,6 +22,8 @@ bun run build     # build to dist/
 bun run test:e2e  # browser tests against the built site
 ```
 
+`PRODUCT.md` says what the site is for, `DESIGN.md` how it looks, and `AGENTS.md` how to work on it. A push to `main` runs every check and deploys to GitHub Pages.
+
 ## Where things are
 
 | Path | What it holds |
