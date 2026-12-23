@@ -114,6 +114,30 @@ test('the fry scream picture follows the step being read', async ({ page }) => {
   await expect(page.locator('.stage-caption')).toHaveText('Buzzing: a hum, in slow motion');
 });
 
+test('step 7 plays each sound, and the folds follow it', async ({ page }) => {
+  await page.goto('singing/fry-scream/');
+  await expect(page.locator('.voice-stage[data-state="ready"]')).toBeVisible({ timeout: 20_000 });
+  await page.getByRole('link', { name: 'Open, airy, buzzing, shut' }).click();
+  const caption = page.locator('.stage-caption');
+  await expect(caption).toContainText('Airy');
+  for (const [name, says] of [['Open', 'Open'], ['Buzzing', 'Buzzing'], ['Shut', 'Shut']] as const) {
+    await page.locator('#glottis').getByRole('button', { name }).click();
+    await expect(caption).toContainText(says);
+  }
+  await page.locator('#glottis').getByRole('button', { name: 'Slide' }).click();
+  await expect(caption).toContainText('Airy');
+  await expect(caption).toContainText('Buzzing');
+});
+
+test('the AI disclaimer comes before everything else in the article', async ({ page }) => {
+  await page.goto('singing/fry-scream/');
+  const notice = page.locator('.ai-notice');
+  await expect(notice).toContainText('This article is AI-generated');
+  await expect(notice).toBeInViewport({ ratio: 1 });
+  const [a, b, c] = await Promise.all(['.ai-notice', '.voice-stage', 'h1'].map((s) => page.locator(s).boundingBox()));
+  expect(a!.y + a!.height).toBeLessThanOrEqual(Math.min(b!.y, c!.y) + 1);
+});
+
 test('every citation leads to a source', async ({ page }) => {
   await page.goto('singing/fry-scream/');
   const links = await page.locator('.claims sup a').evaluateAll((all) => all.map((a) => a.getAttribute('href')!));

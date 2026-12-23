@@ -3,10 +3,12 @@ import { playSamples } from '@/lib/audio';
 import { PARTS, SOURCES, sourceNumber, STEPS, type Claim, type Step } from '@/lib/fry-scream';
 import { breathAt, type FoldMode } from '@/lib/voice-motion';
 import type { VoiceStage } from '@/lib/voice-scene';
-import { renderVoice, waveform, type Voice, type Vowel } from '@/lib/voice-sound';
+import { GAP_SOUNDS, gapWaveform, renderGap, renderVoice, waveform, type GapSound, type Voice, type Vowel } from '@/lib/voice-sound';
 import { PauseIcon, PlayIcon, StopIcon } from './icons';
 
-const MODES: readonly (readonly [FoldMode, string])[] = [['open', 'Open'], ['airy', 'Airy'], ['hum', 'Buzzing'], ['shut', 'Shut']];
+const GAPS: readonly (readonly [GapSound, string, string])[] = [
+  ['open', 'Open', 'silent breath'], ['airy', 'Airy', '“haaa”'], ['hum', 'Buzzing', '“mmm”'], ['shut', 'Shut', '“uh-oh”'], ['slide', 'Slide', '“haaa-mmm-haaa”'],
+];
 const MODE_NAMES: Record<FoldMode, string> = {
   open: 'Open: silent breath', airy: 'Airy: a soft sigh', hum: 'Buzzing: a hum', shut: 'Shut: the catch in “uh-oh”', fry: 'Vocal fry', scream: 'Fry scream',
 };
@@ -53,10 +55,12 @@ export function VoiceGuide({ children }: { children?: React.ReactNode }) {
   const caption = useRef<HTMLSpanElement>(null);
   const stage = useRef<VoiceStage | null>(null);
   const stopSound = useRef<(() => void) | null>(null);
+  const cues = useRef<ReturnType<typeof setTimeout>[]>([]);
   const [current, setCurrent] = useState(0);
   const [moving, setMoving] = useState(true);
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
   const [mode, setMode] = useState<FoldMode | null>(null);
+  const [gap, setGap] = useState<GapSound>('airy');
   const [vowel, setVowel] = useState<Vowel>('eh');
   const [sounding, setSounding] = useState<string | null>(null);
 
@@ -77,7 +81,7 @@ export function VoiceGuide({ children }: { children?: React.ReactNode }) {
     if (s.caption === 'breath') {
       const b = breathAt(time);
       text = `Breathe ${b.phase} ${b.count}`;
-    } else if (s.caption === 'mode') text = `${MODE_NAMES[p.mode]}, in slow motion`;
+    } else if (s.caption === 'mode') text = MODE_NAMES[p.mode] + (p.mode === 'shut' || p.mode === 'open' ? '' : ', in slow motion');
     if (el.textContent !== text) el.textContent = text;
   }, []);
 
@@ -112,7 +116,7 @@ export function VoiceGuide({ children }: { children?: React.ReactNode }) {
         if (!gone) setState('failed');
       }
     })();
-    return () => { gone = true; undo(); stopSound.current?.(); };
+    return () => { gone = true; undo(); cues.current.forEach(clearTimeout); stopSound.current?.(); };
   }, [onTime]);
 
   useEffect(() => { stage.current?.setPose(pose); }, [pose, state]);
@@ -136,8 +140,8 @@ export function VoiceGuide({ children }: { children?: React.ReactNode }) {
     return () => { cancelAnimationFrame(frame); removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); };
   }, []);
 
-  const quiet = useCallback(() => { stopSound.current?.(); stopSound.current = null; setSounding(null); }, []);
-  useEffect(() => { setMode(null); quiet(); }, [current, quiet]);
+  const quiet = useCallback(() => { cues.current.forEach(clearTimeout); cues.current = []; stopSound.current?.(); stopSound.current = null; setSounding(null); }, []);
+  useEffect(() => { setMode(null); setGap('airy'); quiet(); }, [current, quiet]);
 
   const sound = (key: string, voice: Voice, shape: Vowel = 'ah'): void => {
     const again = sounding === key;
@@ -145,6 +149,19 @@ export function VoiceGuide({ children }: { children?: React.ReactNode }) {
     if (again) return;
     stopSound.current = playSamples((rate) => renderVoice(voice, rate, voice === 'fry' ? 2.4 : 1.8, shape), () => setSounding(null));
     setSounding(key);
+  };
+
+  const playGap = (g: GapSound): void => {
+    const again = sounding === g;
+    quiet();
+    setGap(g);
+    const { folds } = GAP_SOUNDS[g];
+    if (again) return;
+    stopSound.current = playSamples((rate) => renderGap(g, rate), () => setSounding(null));
+    setSounding(g);
+    // The picture changes with the sound: buzz, catch, buzz.
+    setMode(folds[0]![1]);
+    cues.current = folds.slice(1).map(([at, m]) => setTimeout(() => setMode(m), at * 1000));
   };
 
   const compare = (voices: readonly Voice[]) => (
@@ -164,8 +181,15 @@ export function VoiceGuide({ children }: { children?: React.ReactNode }) {
     switch (s.control) {
       case 'glottis':
         return (
-          <div className="segmented" role="group" aria-label="Gap between the folds">
-            {MODES.map(([m, name]) => <button key={m} type="button" aria-pressed={pose.mode === m} onClick={() => setMode(m)}>{name}</button>)}
+          <div className="sound-compare gap-sounds" role="group" aria-label="Gap between the folds">
+            {GAPS.map(([g, name, say]) => (
+              <button key={g} type="button" aria-pressed={gap === g} onClick={() => playGap(g)}>
+                {sounding === g ? <StopIcon /> : <PlayIcon />}
+                <span>{name} <small>{say}</small></span>
+                <svg viewBox="0 0 320 56" preserveAspectRatio="none" aria-hidden="true"><path d={gapWaveform(g, 320, 56)} /></svg>
+              </button>
+            ))}
+            <p className="hint">Made by a computer, so they sound a little robotic. The catch in “uh-oh” is held longer than you would say it, so you can hear the silence.</p>
           </div>
         );
       case 'fry': return compare(['hum', 'fry']);

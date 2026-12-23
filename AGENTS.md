@@ -38,5 +38,6 @@ Run all four checks before pushing. A push to `main` runs them again and deploys
 - Write for someone who has never sung: short sentences, everyday words, and an explanation for each new term.
 - Content lives in `src/lib/fry-scream.ts`. Each step needs at least one claim, and each claim names its sources. Tests check both.
 - Read at least the abstract before citing a study, and say how small it was. Label coaching advice as advice. Say so when nobody has tested something.
+- Keep the AI-generated disclaimer as the first thing on the page, above the picture on phones too. The owner asked for it.
 - Keep the safety advice: stop if it hurts, and see a doctor after 4 weeks of hoarseness.
 - Pictures are original and built in code in `src/lib/voice-scene.ts`. Do not copy or trace existing anatomy illustrations.

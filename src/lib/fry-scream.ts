@@ -209,7 +209,7 @@ export const STEPS: readonly Step[] = [
     id: 'glottis', part: 'Control the gap', title: 'Open, airy, buzzing, shut',
     text: [
       'You already control the gap between your folds. You do it every time you talk. Now you will do it on purpose, because a scream depends on finding the right setting.',
-      'Pick a setting to see it, then make the sound yourself.',
+      'Press each one to hear it and see it, then copy it. “Open” is nearly silent, so listen closely.',
     ],
     control: 'glottis',
     todo: [
