@@ -41,4 +41,4 @@ bun run test:e2e  # browser tests against the built site
 
 To add an etude, append an entry to `ETUDES`. `53q` means string 5, fret 3, quarter note. Markings follow a slash: `53q/3` prints finger 3, `50q/s` circles the string number, `53q/p` marks the thumb. The tests check that every bar is full.
 
-TypeScript stays on version 6 until `@astrojs/check` supports 7.
+Types are checked by TypeScript 7. It reads `.astro` files through `@astrojs/ts-content-mapper`, which is still experimental.

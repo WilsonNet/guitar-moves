@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "bun --bun astro dev",
-    "check": "bun --bun astro check",
+    "check": "bun --bun astro sync && tsc --noEmit --runExternalCode",
     "build": "bun --bun astro build",
     "preview": "bun --bun astro preview",
     "test": "bun test tests/*.test.ts",
@@ -24,14 +24,14 @@
     "vexflow": "^5.12.0"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
+    "@astrojs/ts-content-mapper": "^0.2.1",
     "@playwright/test": "^1.66.1",
     "@types/bun": "^1.5.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.188.0",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   },
   "packageManager": "bun@1.5.0"
 }

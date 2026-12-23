@@ -21,7 +21,7 @@ Run all four checks before pushing. A push to `main` runs them again and deploys
 
 - Bun 1.3 cannot build the site: it crashes on `react-dom/server`.
 - Tests import from `bun:test`.
-- TypeScript stays on 6 until `@astrojs/check` supports 7.
+- Types are checked by TypeScript 7 with `@astrojs/ts-content-mapper`, not `astro check`, which refuses TypeScript 7. `tsc` needs `--runExternalCode` to load the mapper, so use the `check` script.
 - The base path is `/wil-handbook` locally and the repository name on GitHub, through `BASE_PATH`. Build links from `import.meta.env.BASE_URL`.
 
 ## Rules
