@@ -1,0 +1,32 @@
+---
+import Base from '@/layouts/Base.astro';
+import { VoiceGuide } from '@/components/VoiceGuide';
+import { SOURCES } from '@/lib/fry-scream';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="Fry scream, from zero" section="singing"
+  description="A beginner's guide to the fry scream: what the diaphragm and vocal folds do, how to breathe, how to find vocal fry, and how to turn it into a scream. With sources.">
+  <VoiceGuide client:load>
+    <p class="crumb"><a href={`${base}/singing/`}>Singing</a></p>
+    <h1>Fry scream, from zero</h1>
+    <p class="lead">A fry scream is the high, raspy scream you hear in metal and hardcore. This guide starts at the very beginning. You do not need to know how to sing, and we explain every word.</p>
+    <div class="before-start">
+      <h2>One rule before you start</h2>
+      <p>If it hurts, tickles or makes you cough, stop. Screaming badly can injure your voice, and a web page cannot hear you. A teacher who knows screaming can, so take a lesson if you possibly can.</p>
+    </div>
+  </VoiceGuide>
+  <section class="unknown">
+    <h2>What nobody knows yet</h2>
+    <p>“Fry scream” is a singers’ name, not a scientific one. We searched for studies and found none that tests a fry scream under that name, or teaches it to beginners and measures the result. The research here comes from vocal fry in speech, and from related rough sounds in trained singers, often only a handful of people.</p>
+    <p>So the anatomy in this guide is solid. The picture of the scream itself is our best reading of the evidence. The exercises come from singers and teachers. We read summaries of most studies, not every full paper.</p>
+    <p>The 3D figure was drawn for this guide. It is simplified, and movements are larger and much slower than in real life.</p>
+  </section>
+  <section class="sources">
+    <h2>Sources</h2>
+    <ol>
+      {SOURCES.map((s, i) => (
+        <li id={`source-${i + 1}`}>{s.text} <a href={s.url}>{s.title}</a>. {s.where}. <span>{s.kind}.</span></li>
+      ))}
+    </ol>
+  </section>
+</Base>

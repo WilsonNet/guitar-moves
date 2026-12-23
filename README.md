@@ -1,49 +1,42 @@
-# Starlight Starter Kit: Basics
+# Wil Handbook
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+A music handbook. It covers guitar and a first singing guide; other instruments will follow.
 
-```
-pnpm create astro@latest -- --template starlight
-```
+- **Neck**: scales, modes, arpeggios and intervals in any key and six tunings, with playback and hand positions.
+- **Chords**: playable voicings for 15 chord types, computed for the chosen tuning.
+- **Etudes**: six first-position pieces for sight-reading: standard notation with sparse guitar markings, playback, tempo, metronome and loop. The neck view is optional.
+- **Singing**: a fry scream guide for complete beginners, with a 3D figure that follows each step, and sources.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Every view lives in the address bar, so it can be bookmarked or shared.
 
-## 🚀 Project Structure
+## Development
 
-Inside of your Astro + Starlight project, you'll see the following folders and files:
+Needs [Bun](https://bun.sh) 1.5 or later; `asdf install` picks the right one from `.tool-versions`. The browser tests also need Node, because Playwright's runner does.
 
-```
-.
-├── public/
-├── src/
-│   ├── assets/
-│   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
+```sh
+bun install
+bun run dev       # http://localhost:4321/wil-handbook/
+bun run test      # theory, voicings, etudes, synth and the singing guide's sources
+bun run check     # type-check
+bun run build     # build to dist/
+bun run test:e2e  # browser tests against the built site
 ```
 
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
+## Where things are
 
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
+| Path | What it holds |
+| :--- | :--- |
+| `src/lib/theory.ts` | Notes, spelling, scales, chord types |
+| `src/lib/fretboard.ts` | Tunings, notes on the neck, hand positions |
+| `src/lib/voicings.ts` | Chord voicing search and fingering |
+| `src/lib/etudes.ts` | The etudes, written as `string fret length` tokens |
+| `src/lib/pluck.ts`, `audio.ts` | Plucked-string synth and sequencer |
+| `src/lib/score.ts` | Notation and guitar markings, drawn with VexFlow |
+| `src/lib/fry-scream.ts` | The fry scream guide: steps, claims, sources and camera views |
+| `src/lib/voice-scene.ts` | The 3D figure, built in code with three.js |
+| `src/lib/voice-motion.ts`, `voice-sound.ts` | How the breath and folds move, and the example sounds |
+| `src/components/` | React components; `Neck.tsx` is shared by every page |
 
-Static assets, like favicons, can be placed in the `public/` directory.
+To add an etude, append an entry to `ETUDES`. `53q` means string 5, fret 3, quarter note. Markings follow a slash: `53q/3` prints finger 3, `50q/s` circles the string number, `53q/p` marks the thumb. The tests check that every bar is full.
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+TypeScript stays on version 6 until `@astrojs/check` supports 7.

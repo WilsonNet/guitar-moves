@@ -1,0 +1,18 @@
+---
+import Base from '@/layouts/Base.astro';
+import { STEPS } from '@/lib/fry-scream';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="Singing" section="singing" description="Singing guides for complete beginners, with moving pictures of what happens inside your throat.">
+  <h1>Singing</h1>
+  <p class="lead">Guides for people who have never had a singing lesson. Each one shows what happens inside your body, then gives you something to try.</p>
+  <ol class="lessons">
+    <li>
+      <a href={`${base}/singing/fry-scream/`}>
+        <b>1</b>
+        <span class="lesson-name"><strong>Fry scream, from zero</strong><span>Breathing, vocal folds, vocal fry, and your first small scream.</span></span>
+        <span class="lesson-steps">{STEPS.length} steps</span>
+      </a>
+    </li>
+  </ol>
+</Base>

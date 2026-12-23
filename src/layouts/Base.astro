@@ -1,0 +1,46 @@
+---
+import '@fontsource-variable/figtree';
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  section?: 'neck' | 'chords' | 'etudes' | 'singing';
+  /** Pages whose neck can be retuned get the tuning menu here. */
+  tuning?: boolean;
+}
+const { title, description, section, tuning = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const links = [
+  ['neck', 'Neck', `${base}/`],
+  ['chords', 'Chords', `${base}/chords/`],
+  ['etudes', 'Etudes', `${base}/first-position-etudes/`],
+  ['singing', 'Singing', `${base}/singing/`],
+] as const;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#181d2a" />
+    <title>{title} · Wil Handbook</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href={`${base}/`}>Wil Handbook</a>
+      <nav aria-label="Main">
+        {links.map(([id, text, url]) => <a href={url} aria-current={id === section ? 'page' : undefined}>{text}</a>)}
+      </nav>
+      <div class="header-tuning" id="header-tuning">{tuning && <span>Standard tuning</span>}</div>
+    </header>
+    <main id="main"><slot /></main>
+  </body>
+</html>

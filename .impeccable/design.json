@@ -1,0 +1,545 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-23T19:15:57+00:00",
+  "title": "Design System: Wil Handbook",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Night Ground",
+        "canonical": "#11151f",
+        "tonalRamp": [
+          "oklch(15% 0.010 268)",
+          "oklch(26% 0.015 268)",
+          "oklch(38% 0.019 268)",
+          "oklch(49% 0.021 268)",
+          "oklch(61% 0.021 268)",
+          "oklch(72% 0.017 268)",
+          "oklch(84% 0.011 268)",
+          "oklch(95% 0.004 268)"
+        ]
+      },
+      "header": {
+        "role": "neutral",
+        "displayName": "Header Slate",
+        "canonical": "#181d2a",
+        "tonalRamp": [
+          "oklch(15% 0.012 268)",
+          "oklch(26% 0.018 268)",
+          "oklch(38% 0.024 268)",
+          "oklch(49% 0.026 268)",
+          "oklch(61% 0.026 268)",
+          "oklch(72% 0.021 268)",
+          "oklch(84% 0.013 268)",
+          "oklch(95% 0.005 268)"
+        ]
+      },
+      "control": {
+        "role": "neutral",
+        "displayName": "Control Slate",
+        "canonical": "#1c2230",
+        "tonalRamp": [
+          "oklch(15% 0.013 266)",
+          "oklch(26% 0.020 266)",
+          "oklch(38% 0.025 266)",
+          "oklch(49% 0.028 266)",
+          "oklch(61% 0.028 266)",
+          "oklch(72% 0.022 266)",
+          "oklch(84% 0.014 266)",
+          "oklch(95% 0.006 266)"
+        ]
+      },
+      "control-hover": {
+        "role": "neutral",
+        "displayName": "Control Slate Hover",
+        "canonical": "#283042",
+        "tonalRamp": [
+          "oklch(15% 0.015 266)",
+          "oklch(26% 0.024 266)",
+          "oklch(38% 0.031 266)",
+          "oklch(49% 0.034 266)",
+          "oklch(61% 0.034 266)",
+          "oklch(72% 0.028 266)",
+          "oklch(84% 0.017 266)",
+          "oklch(95% 0.007 266)"
+        ]
+      },
+      "edge": {
+        "role": "neutral",
+        "displayName": "Edge Slate",
+        "canonical": "#333d54",
+        "tonalRamp": [
+          "oklch(15% 0.019 266)",
+          "oklch(26% 0.030 266)",
+          "oklch(38% 0.038 266)",
+          "oklch(49% 0.042 266)",
+          "oklch(61% 0.042 266)",
+          "oklch(72% 0.034 266)",
+          "oklch(84% 0.021 266)",
+          "oklch(95% 0.008 266)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Cool White",
+        "canonical": "#edf0f8",
+        "tonalRamp": [
+          "oklch(15% 0.005 270)",
+          "oklch(26% 0.008 270)",
+          "oklch(38% 0.010 270)",
+          "oklch(49% 0.011 270)",
+          "oklch(61% 0.011 270)",
+          "oklch(72% 0.009 270)",
+          "oklch(84% 0.006 270)",
+          "oklch(95% 0.002 270)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#a3adc4",
+        "tonalRamp": [
+          "oklch(15% 0.016 267)",
+          "oklch(26% 0.024 267)",
+          "oklch(38% 0.031 267)",
+          "oklch(49% 0.035 267)",
+          "oklch(61% 0.035 267)",
+          "oklch(72% 0.028 267)",
+          "oklch(84% 0.017 267)",
+          "oklch(95% 0.007 267)"
+        ]
+      },
+      "blue": {
+        "role": "primary",
+        "displayName": "Working Blue",
+        "canonical": "#2563eb",
+        "tonalRamp": [
+          "oklch(15% 0.097 263)",
+          "oklch(26% 0.151 263)",
+          "oklch(38% 0.194 263)",
+          "oklch(49% 0.215 263)",
+          "oklch(61% 0.215 263)",
+          "oklch(72% 0.172 263)",
+          "oklch(84% 0.108 263)",
+          "oklch(95% 0.043 263)"
+        ]
+      },
+      "blue-hover": {
+        "role": "primary",
+        "displayName": "Working Blue Hover",
+        "canonical": "#1d55d4",
+        "tonalRamp": [
+          "oklch(15% 0.092 263)",
+          "oklch(26% 0.143 263)",
+          "oklch(38% 0.184 263)",
+          "oklch(49% 0.204 263)",
+          "oklch(61% 0.204 263)",
+          "oklch(72% 0.163 263)",
+          "oklch(84% 0.102 263)",
+          "oklch(95% 0.041 263)"
+        ]
+      },
+      "link": {
+        "role": "primary",
+        "displayName": "Pale Signal Blue",
+        "canonical": "#8db4ff",
+        "tonalRamp": [
+          "oklch(15% 0.052 263)",
+          "oklch(26% 0.081 263)",
+          "oklch(38% 0.105 263)",
+          "oklch(49% 0.116 263)",
+          "oklch(61% 0.116 263)",
+          "oklch(72% 0.093 263)",
+          "oklch(84% 0.058 263)",
+          "oklch(95% 0.023 263)"
+        ]
+      },
+      "staff": {
+        "role": "neutral",
+        "displayName": "Staff Grey",
+        "canonical": "#69738c",
+        "tonalRamp": [
+          "oklch(15% 0.018 268)",
+          "oklch(26% 0.029 268)",
+          "oklch(38% 0.037 268)",
+          "oklch(49% 0.041 268)",
+          "oklch(61% 0.041 268)",
+          "oklch(72% 0.033 268)",
+          "oklch(84% 0.020 268)",
+          "oklch(95% 0.008 268)"
+        ]
+      },
+      "fret": {
+        "role": "neutral",
+        "displayName": "Fret Wire",
+        "canonical": "#7a7067",
+        "tonalRamp": [
+          "oklch(15% 0.008 64)",
+          "oklch(26% 0.013 64)",
+          "oklch(38% 0.017 64)",
+          "oklch(49% 0.019 64)",
+          "oklch(61% 0.019 64)",
+          "oklch(72% 0.015 64)",
+          "oklch(84% 0.009 64)",
+          "oklch(95% 0.004 64)"
+        ]
+      },
+      "nut": {
+        "role": "neutral",
+        "displayName": "Bone Nut",
+        "canonical": "#e8e0d0",
+        "tonalRamp": [
+          "oklch(15% 0.010 85)",
+          "oklch(26% 0.016 85)",
+          "oklch(38% 0.021 85)",
+          "oklch(49% 0.023 85)",
+          "oklch(61% 0.023 85)",
+          "oklch(72% 0.019 85)",
+          "oklch(84% 0.012 85)",
+          "oklch(95% 0.005 85)"
+        ]
+      },
+      "steel": {
+        "role": "neutral",
+        "displayName": "String Steel",
+        "canonical": "#b9b6b0",
+        "tonalRamp": [
+          "oklch(15% 0.004 85)",
+          "oklch(26% 0.006 85)",
+          "oklch(38% 0.008 85)",
+          "oklch(49% 0.009 85)",
+          "oklch(61% 0.009 85)",
+          "oklch(72% 0.007 85)",
+          "oklch(84% 0.005 85)",
+          "oklch(95% 0.002 85)"
+        ]
+      },
+      "i1": {
+        "role": "secondary",
+        "displayName": "Root Red",
+        "canonical": "#d13438",
+        "tonalRamp": [
+          "oklch(15% 0.087 25)",
+          "oklch(26% 0.135 25)",
+          "oklch(38% 0.174 25)",
+          "oklch(49% 0.193 25)",
+          "oklch(61% 0.193 25)",
+          "oklch(72% 0.155 25)",
+          "oklch(84% 0.097 25)",
+          "oklch(95% 0.039 25)"
+        ]
+      },
+      "i2": {
+        "role": "tertiary",
+        "displayName": "Second Violet",
+        "canonical": "#7a55d3",
+        "tonalRamp": [
+          "oklch(15% 0.083 293)",
+          "oklch(26% 0.130 293)",
+          "oklch(38% 0.167 293)",
+          "oklch(49% 0.185 293)",
+          "oklch(61% 0.185 293)",
+          "oklch(72% 0.148 293)",
+          "oklch(84% 0.093 293)",
+          "oklch(95% 0.037 293)"
+        ]
+      },
+      "i3": {
+        "role": "tertiary",
+        "displayName": "Third Green",
+        "canonical": "#17804a",
+        "tonalRamp": [
+          "oklch(15% 0.056 155)",
+          "oklch(26% 0.087 155)",
+          "oklch(38% 0.112 155)",
+          "oklch(49% 0.124 155)",
+          "oklch(61% 0.124 155)",
+          "oklch(72% 0.099 155)",
+          "oklch(84% 0.062 155)",
+          "oklch(95% 0.025 155)"
+        ]
+      },
+      "i4": {
+        "role": "tertiary",
+        "displayName": "Fourth Teal",
+        "canonical": "#0c7885",
+        "tonalRamp": [
+          "oklch(15% 0.040 208)",
+          "oklch(26% 0.061 208)",
+          "oklch(38% 0.079 208)",
+          "oklch(49% 0.088 208)",
+          "oklch(61% 0.088 208)",
+          "oklch(72% 0.070 208)",
+          "oklch(84% 0.044 208)",
+          "oklch(95% 0.018 208)"
+        ]
+      },
+      "i5": {
+        "role": "tertiary",
+        "displayName": "Fifth Blue",
+        "canonical": "#2563eb",
+        "tonalRamp": [
+          "oklch(15% 0.097 263)",
+          "oklch(26% 0.151 263)",
+          "oklch(38% 0.194 263)",
+          "oklch(49% 0.215 263)",
+          "oklch(61% 0.215 263)",
+          "oklch(72% 0.172 263)",
+          "oklch(84% 0.108 263)",
+          "oklch(95% 0.043 263)"
+        ]
+      },
+      "i6": {
+        "role": "tertiary",
+        "displayName": "Sixth Rust",
+        "canonical": "#b04f12",
+        "tonalRamp": [
+          "oklch(15% 0.064 47)",
+          "oklch(26% 0.100 47)",
+          "oklch(38% 0.129 47)",
+          "oklch(49% 0.143 47)",
+          "oklch(61% 0.143 47)",
+          "oklch(72% 0.114 47)",
+          "oklch(84% 0.072 47)",
+          "oklch(95% 0.029 47)"
+        ]
+      },
+      "i7": {
+        "role": "tertiary",
+        "displayName": "Seventh Magenta",
+        "canonical": "#b5307c",
+        "tonalRamp": [
+          "oklch(15% 0.082 350)",
+          "oklch(26% 0.128 350)",
+          "oklch(38% 0.165 350)",
+          "oklch(49% 0.183 350)",
+          "oklch(61% 0.183 350)",
+          "oklch(72% 0.147 350)",
+          "oklch(84% 0.092 350)",
+          "oklch(95% 0.037 350)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page title naming what is on screen."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings under the neck."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Note, chord and lesson names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Buttons, selects and segmented options."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "Labels inside note circles and swatches."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Interval names in chips and bar numbers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "note-lift",
+        "value": "0 2px 5px #0007",
+        "purpose": "Note circles on the neck."
+      },
+      {
+        "name": "string-cast",
+        "value": "0 2px 3px #0008",
+        "purpose": "Strings over the wood."
+      },
+      {
+        "name": "pinned-neck",
+        "value": "0 6px 18px #0009",
+        "purpose": "Compact neck floating over the score during playback."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-state",
+        "value": "150ms ease-out",
+        "purpose": "Background and border colour changes on controls."
+      },
+      {
+        "name": "note-dim",
+        "value": "180ms ease-out",
+        "purpose": "Fill colour of notes as they dim or return."
+      },
+      {
+        "name": "note-sound",
+        "value": "180ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Scale of the sounding note."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "680px"
+      },
+      {
+        "name": "medium",
+        "value": "1180px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action of a tool: Play or Strum.",
+      "html": "<button class=\"ds-btn-primary\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path d=\"M7 4.5v15l12-7.5z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg>Play</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border: 1px solid transparent; border-radius: var(--radius); background: var(--blue); color: var(--text); font-family: 'Figtree Variable', system-ui, sans-serif; font-size: 16px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color 150ms ease-out; min-width: 116px; color: #fff; } .ds-btn-primary:hover { background: var(--blue-hover); } .ds-btn-primary:active { background: var(--blue-hover); } .ds-btn-primary:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }"
+    },
+    {
+      "name": "Toggle Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Default button; takes the blue fill when pressed. Roots, positions, metronome and loop.",
+      "html": "<button class=\"ds-btn\" aria-pressed=\"false\">Frets 2–6</button> <button class=\"ds-btn\" aria-pressed=\"true\">Whole neck</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border: 1px solid transparent; border-radius: var(--radius); background: var(--control); color: var(--text); font-family: 'Figtree Variable', system-ui, sans-serif; font-size: 16px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color 150ms ease-out; } .ds-btn:hover { background: var(--control-hover); } .ds-btn:active { background: var(--edge); } .ds-btn:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; } .ds-btn[aria-pressed='true'] { background: var(--blue); color: #fff; } .ds-btn[aria-pressed='true']:hover { background: var(--blue-hover); }"
+    },
+    {
+      "name": "Select",
+      "kind": "input",
+      "refersTo": "select",
+      "description": "Native menu for shape, chord type and tuning.",
+      "html": "<span class=\"ds-select-wrap\"><select class=\"ds-select\" aria-label=\"Tuning\"><option>Standard tuning</option><option>Drop D</option></select><svg class=\"ds-chevron\" viewBox=\"0 0 14 14\" width=\"14\" height=\"14\" aria-hidden=\"true\"><path d=\"M3 5l4 4 4-4\"/></svg></span>",
+      "css": ".ds-select { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border: 1px solid transparent; border-radius: var(--radius); background: var(--control); color: var(--text); font-family: 'Figtree Variable', system-ui, sans-serif; font-size: 16px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color 150ms ease-out; appearance: none; padding-right: 42px; border-color: var(--edge); } .ds-select:hover { background: var(--control-hover); } .ds-select:active { background: var(--control-hover); } .ds-select:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; } .ds-select-wrap { position: relative; display: inline-block; } .ds-chevron { position: absolute; right: 16px; top: 17px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "input",
+      "refersTo": "segmented",
+      "description": "Quiet either-or view choice.",
+      "html": "<div class=\"ds-segmented\" role=\"group\" aria-label=\"Note labels\"><button aria-pressed=\"true\">Intervals</button><button aria-pressed=\"false\">Note names</button></div>",
+      "css": ".ds-segmented { display: inline-flex; padding: 4px; border-radius: var(--radius); background: var(--control); } .ds-segmented button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 5px; background: none; color: var(--muted); font-family: 'Figtree Variable', system-ui, sans-serif; font-size: 16px; font-weight: 600; white-space: nowrap; cursor: pointer; } .ds-segmented button:hover, .ds-segmented button:active { color: var(--text); } .ds-segmented button[aria-pressed='true'] { background: var(--edge); color: var(--text); } .ds-segmented button:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }"
+    },
+    {
+      "name": "Checkbox",
+      "kind": "input",
+      "refersTo": "checkbox",
+      "description": "On or off view preference, such as Left-handed.",
+      "html": "<label class=\"ds-check\"><input type=\"checkbox\" checked>Left-handed</label>",
+      "css": ".ds-check { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; color: var(--text); font-family: 'Figtree Variable', system-ui, sans-serif; font-size: 16px; font-weight: 500; cursor: pointer; } .ds-check input { appearance: none; box-sizing: border-box; width: 24px; height: 24px; margin: 0; border: 2px solid #66718c; border-radius: 6px; background: var(--control); cursor: pointer; } .ds-check input:hover, .ds-check input:active { border-color: var(--muted); } .ds-check input:checked { border-color: var(--blue); background: var(--blue) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E\"); } .ds-check input:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Main site links; the current page has an edge fill.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a href=\"#\" aria-current=\"page\">Neck</a><a href=\"#\">Chords</a><a href=\"#\">Etudes</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 4px; padding: 12px; background: var(--header); } .ds-nav a { padding: 10px 14px; border-radius: var(--radius); color: var(--muted); font-family: 'Figtree Variable', system-ui, sans-serif; font-size: 18px; font-weight: 500; line-height: 1.5; text-decoration: none; } .ds-nav a:hover, .ds-nav a:active { color: var(--text); } .ds-nav a[aria-current] { background: var(--edge); color: var(--text); } .ds-nav a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }"
+    },
+    {
+      "name": "Interval Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Names an interval and hides or shows it on the neck.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"true\"><b class=\"ds-swatch\">1</b><span>A<small>root</small></span></button>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 18px 8px 10px; border: 0; border-radius: var(--radius); background: var(--control); color: var(--text); text-align: left; font-family: 'Figtree Variable', system-ui, sans-serif; font-size: 19px; font-weight: 600; line-height: 1.15; cursor: pointer; transition: background-color 150ms ease-out; } .ds-chip:hover, .ds-chip:active { background: var(--control-hover); } .ds-chip:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; } .ds-chip small { display: block; margin-top: 2px; font-size: 14px; font-weight: 500; color: var(--muted); } .ds-swatch { display: inline-grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; color: #fff; font-family: 'Figtree Variable', system-ui, sans-serif; font-weight: 700; font-size: 17px; line-height: 1; background: var(--i1); } .ds-chip[aria-pressed='false'] { color: var(--muted); } .ds-chip[aria-pressed='false'] .ds-swatch { background: none; box-shadow: inset 0 0 0 2px var(--edge); color: var(--muted); }"
+    },
+    {
+      "name": "Note on the Neck",
+      "kind": "custom",
+      "refersTo": "note",
+      "description": "The signature mark: root, other note, sounding note and out-of-position note on wood and string.",
+      "html": "<div class=\"ds-neck\"><button class=\"ds-note ds-root\" aria-label=\"A, root\">1</button><button class=\"ds-note\" aria-label=\"C, minor 3rd\">♭3</button><button class=\"ds-note ds-active\" aria-label=\"D, perfect 4th, sounding\">4</button><button class=\"ds-note ds-dim\" aria-label=\"E, perfect 5th, outside position\">5</button></div>",
+      "css": ".ds-neck { position: relative; display: grid; grid-template-columns: repeat(4, 72px); justify-items: center; align-items: center; width: max-content; height: 68px; border-left: 6px solid var(--nut); border-radius: 2px; background: repeating-linear-gradient(90deg, #0000 0 68px, #4e4740 68px, #cfc8bb 70px, #5d554d 72px), linear-gradient(#3a2d23, #32271f 22%, #30251e 74%, #261d17); } .ds-neck::before { content: ''; position: absolute; inset-inline: 0; top: 50%; height: 2px; margin-top: -1px; background: linear-gradient(#dedbd4, #8b8780); box-shadow: 0 2px 3px #0008; } .ds-note { position: relative; display: inline-grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; color: #fff; font-family: 'Figtree Variable', system-ui, sans-serif; font-weight: 700; font-size: 17px; line-height: 1; background: var(--i5); box-shadow: 0 2px 5px #0007; cursor: pointer; transition: background-color 180ms ease-out, scale 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-note:hover, .ds-note:active { filter: brightness(1.12); } .ds-root { background: var(--i1); } .ds-dim { background: color-mix(in oklab, var(--i5) 34%, #1d1a1c); color: #a9abb8; box-shadow: none; } .ds-active { scale: 1.22; outline: 3px solid #fff; } .ds-note:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }"
+    },
+    {
+      "name": "Voicing Card",
+      "kind": "card",
+      "refersTo": "voicing",
+      "description": "Selectable chord shape; selection adds the link border.",
+      "html": "<button class=\"ds-voicing\" aria-pressed=\"true\"><svg viewBox=\"0 0 164 152\" width=\"176\" aria-hidden=\"true\"><path d=\"M32 30V126M52 30V126M72 30V126M92 30V126M112 30V126M132 30V126M32 54H132M32 78H132M32 102H132M32 126H132\" stroke=\"var(--fret)\" stroke-width=\"1.2\"/><path d=\"M32 30H132\" stroke=\"var(--nut)\" stroke-width=\"4\"/><path d=\"M28 14l8 8m0-8l-8 8\" stroke=\"var(--muted)\" stroke-width=\"1.6\"/><g fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"1.6\"><circle cx=\"92\" cy=\"18\" r=\"4.5\"/><circle cx=\"132\" cy=\"18\" r=\"4.5\"/></g><circle cx=\"52\" cy=\"90\" r=\"9\" fill=\"var(--i1)\"/><circle cx=\"72\" cy=\"66\" r=\"9\" fill=\"var(--i3)\"/><circle cx=\"112\" cy=\"42\" r=\"9\" fill=\"var(--i1)\"/><g fill=\"#fff\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\"><text x=\"52\" y=\"94.5\">1</text><text x=\"72\" y=\"70.5\">3</text><text x=\"112\" y=\"46.5\">1</text></g><g fill=\"var(--muted)\" font-size=\"12\" font-weight=\"500\" text-anchor=\"middle\"><text x=\"52\" y=\"146\">3</text><text x=\"72\" y=\"146\">2</text><text x=\"112\" y=\"146\">1</text></g></svg><strong>Open</strong><span>x 3 2 0 1 0</span></button>",
+      "css": ".ds-voicing { display: grid; justify-items: center; gap: 2px; width: 214px; padding: 14px 8px 16px; border: 2px solid transparent; border-radius: var(--radius); background: var(--control); color: var(--text); font-family: 'Figtree Variable', system-ui, sans-serif; font-size: 16px; line-height: 1.5; cursor: pointer; transition: background-color 150ms ease-out, border-color 150ms ease-out; } .ds-voicing:hover, .ds-voicing:active { background: var(--control-hover); } .ds-voicing[aria-pressed='true'] { border-color: var(--link); background: var(--control-hover); } .ds-voicing span { color: var(--muted); font-variant-numeric: tabular-nums; } .ds-voicing:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }"
+    },
+    {
+      "name": "Chord Link",
+      "kind": "card",
+      "description": "Flat row linking a chord in the current key to the chord page.",
+      "html": "<a class=\"ds-chord-link\" href=\"#\"><strong>Am</strong><span>i</span></a>",
+      "css": ".ds-chord-link { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-height: 56px; width: 185px; box-sizing: border-box; padding: 14px 18px; border-radius: var(--radius); background: var(--control); color: var(--text); font-family: 'Figtree Variable', system-ui, sans-serif; font-size: 16px; line-height: 1.5; text-decoration: none; transition: background-color 150ms ease-out; } .ds-chord-link:hover, .ds-chord-link:active { background: var(--control-hover); } .ds-chord-link strong { font-size: 19px; } .ds-chord-link span { color: var(--muted); } .ds-chord-link:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Practice Neck",
+    "overview": "The fretboard is the interface. A dark wood neck spans the page, round labelled notes sit on its strings, and everything else is quiet equipment around it: a title that names what is shown, a row of roots, a play button. It is the familiar fretboard app played straight, with a red root and blue notes, made carefully enough to read from arm's length in a dim room.\n\nThe page is always dark. Blue-black surfaces carry the controls, and the wood, nut, frets and strings are the only warm, material things on screen. That contrast is what makes the neck the first thing seen. The cosmic reference behind the project survives only as the blue-black ground and the blue itself; the build has no stars, nebulae or other space imagery.",
+    "keyCharacteristics": [
+      "One full-width wood neck leads every tool; controls stay flat and cool around it.",
+      "Red marks the root, blue marks other notes, and every note carries its label.",
+      "One typeface, Figtree, at sizes legible from arm's length.",
+      "Large flat controls, separated by tone rather than outline or shadow.",
+      "Motion confirms a state change and nothing more."
+    ],
+    "rules": [
+      {
+        "name": "The Red Means Root Rule",
+        "body": "Red is the root note. No button, alert or decoration uses it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Label Always Rule",
+        "body": "Colour never identifies an interval alone. Every note on the neck shows its interval or note name.",
+        "section": "colors"
+      },
+      {
+        "name": "The Warm Neck Rule",
+        "body": "Warm colour belongs to the instrument. Page surfaces and controls stay blue-black.",
+        "section": "colors"
+      },
+      {
+        "name": "The Steady Figures Rule",
+        "body": "Fret numbers, tempo, durations and fingerings use tabular numerals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Real Accidentals Rule",
+        "body": "Flats and sharps are set as ♭ and ♯ and spelled for the key.",
+        "section": "typography"
+      },
+      {
+        "name": "The Neck Leads Rule",
+        "body": "The neck is the largest element of a tool page, and nothing sits between the main toolbar and it on a phone.",
+        "section": "layout"
+      },
+      {
+        "name": "The Shadows on the Instrument Rule",
+        "body": "Only notes, strings and the pinned neck cast shadows. Buttons, chips, rows, the header and the transport do not.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do build any new fretboard view from the shared Neck, with the same materials, note shape and interval colours.",
+      "Do keep root notes in `i1` and give every note a visible label.",
+      "Do keep standalone buttons and selects 48px tall and note hit areas 48px across on the main neck.",
+      "Do dim a note with an opaque darker fill and a readable label.",
+      "Do separate surfaces with `ground`, `header`, `control` and `edge`.",
+      "Do use `blue` with white text for the primary action and pressed toggles, and `link` for text links and focus.",
+      "Do check white text at 4.5:1 or better on any new note colour."
+    ],
+    "donts": [
+      "Don't use red for anything except the root.",
+      "Don't fade notes with opacity; strings show through and the label is lost.",
+      "Don't put wood, nut, fret or steel colours on page surfaces or controls.",
+      "Don't add shadows to controls, chips, rows, the header or the transport.",
+      "Don't add a light theme; the interface is always dark.",
+      "Don't add space imagery, or any band name, logo or cover art.",
+      "Don't add bounce or decorative motion; transitions stay at 150ms to 180ms and confirm a state."
+    ]
+  }
+}

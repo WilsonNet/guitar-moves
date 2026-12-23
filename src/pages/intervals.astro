@@ -1,0 +1,8 @@
+---
+import Base from '@/layouts/Base.astro';
+import { Explorer } from '@/components/Explorer';
+---
+<Base title="Guitar intervals" section="neck" tuning
+  description="All 12 intervals across the full guitar neck, from any root note.">
+  <Explorer client:load shape="intervals" root="C" />
+</Base>

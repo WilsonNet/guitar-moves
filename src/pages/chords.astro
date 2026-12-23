@@ -1,0 +1,8 @@
+---
+import Base from '@/layouts/Base.astro';
+import { Chords } from '@/components/Chords';
+---
+<Base title="Guitar chords" section="chords" tuning
+  description="Playable guitar chord voicings in any key and tuning, with every interval labelled.">
+  <Chords client:load />
+</Base>

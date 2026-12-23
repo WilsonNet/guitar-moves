@@ -1,0 +1,54 @@
+import { describe, expect, it } from 'bun:test';
+import { SOURCES, STEPS } from '../src/lib/fry-scream';
+import { AIR_FLOW, BREATH_IN, BREATH_OUT, breathAt, vibration } from '../src/lib/voice-motion';
+import { pulses, renderVoice, type Voice } from '../src/lib/voice-sound';
+
+const openShare = (mode: Parameters<typeof vibration>[0]): number => {
+  let open = 0;
+  for (let i = 0; i < 6000; i++) if (vibration(mode, i / 100) > 0.02) open++;
+  return open / 6000;
+};
+
+describe('breathing', () => {
+  it('fills, then empties, without jumps', () => {
+    expect(breathAt(0).full).toBeCloseTo(0);
+    expect(breathAt(BREATH_IN).full).toBeCloseTo(1);
+    expect(breathAt(BREATH_IN + BREATH_OUT - 1e-6).full).toBeCloseTo(0);
+    for (let t = 0; t < 24; t += 0.05) expect(Math.abs(breathAt(t + 0.05).full - breathAt(t).full)).toBeLessThan(0.03);
+  });
+  it('counts 1 to 4 in and 1 to 8 out', () => {
+    expect([0, 3.9, 4, 11.9].map((t) => `${breathAt(t).phase} ${breathAt(t).count}`)).toEqual(['in 1', 'in 4', 'out 1', 'out 8']);
+  });
+});
+
+describe('vocal folds', () => {
+  it('stay still when open or shut', () => expect([vibration('open', 1), vibration('shut', 1)]).toEqual([0, 0]));
+  it('are mostly closed in fry and mostly open in a scream', () => {
+    expect(openShare('fry')).toBeLessThan(0.35);
+    expect(openShare('hum')).toBeCloseTo(0.5, 1);
+    expect(openShare('scream')).toBeGreaterThan(0.6);
+  });
+  it('pass about a third of normal air in fry, as measured', () => expect(AIR_FLOW.hum / AIR_FLOW.fry).toBeCloseTo(3, 0));
+});
+
+describe('example sounds', () => {
+  it.each(['hum', 'fry', 'scream'] as Voice[])('%s is clean audio', (voice) => {
+    const data = renderVoice(voice, 44100, 1);
+    let peak = 0;
+    let sum = 0;
+    for (const v of data) { peak = Math.max(peak, Math.abs(v)); sum += v * v; }
+    expect(peak).toBeLessThanOrEqual(0.71);
+    expect(Math.sqrt(sum / data.length)).toBeGreaterThan(0.02);
+    expect(Math.abs(data[0]!) + Math.abs(data.at(-1)!)).toBeLessThan(0.001);
+  });
+  it('gives fry far fewer pulses than a hum', () => expect(pulses('hum', 1).length / pulses('fry', 1).length).toBeGreaterThan(3));
+});
+
+describe('fry scream guide', () => {
+  it('backs every step with a source, and uses every source', () => {
+    const used = new Set(STEPS.flatMap((s) => s.claims.flatMap((c) => c.sources)));
+    for (const s of STEPS) expect(s.claims.length, s.id).toBeGreaterThan(0);
+    expect(SOURCES.filter((s) => !used.has(s.id)).map((s) => s.id)).toEqual([]);
+  });
+  it('keeps step ids unique', () => expect(new Set(STEPS.map((s) => s.id)).size).toBe(STEPS.length));
+});

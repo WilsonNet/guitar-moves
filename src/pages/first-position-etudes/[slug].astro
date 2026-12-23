@@ -1,0 +1,37 @@
+---
+import Base from '@/layouts/Base.astro';
+import { EtudePlayer } from '@/components/EtudePlayer';
+import { ETUDES } from '@/lib/etudes';
+
+export function getStaticPaths() {
+  return ETUDES.map((etude, index) => ({ params: { slug: etude.slug }, props: { etude, index } }));
+}
+const { etude, index } = Astro.props;
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/first-position-etudes`;
+const previous = ETUDES[index - 1];
+const next = ETUDES[index + 1];
+const LENGTH: Record<number, string> = { 0.5: 'eighth', 1: 'quarter', 2: 'half', 3: 'dotted half', 4: 'whole' };
+---
+<Base title={etude.title} description={etude.summary} section="etudes">
+  <p class="crumb"><a href={`${base}/`}>First position etudes</a> <span>{index + 1} of {ETUDES.length}</span></p>
+  <h1>{etude.title}</h1>
+  <p class="lead">{etude.summary}{etude.credit && <span class="credit">{etude.credit}</span>}</p>
+  <EtudePlayer client:load slug={etude.slug}>
+    <div class="focus-list">
+      <h2>What to work on</h2>
+      <ul>{etude.focus.map((f) => <li>{f}</li>)}</ul>
+    </div>
+  </EtudePlayer>
+  <details class="as-text">
+    <summary>Read the score as text</summary>
+    <ol>
+      {etude.bars.map((bar) => (
+        <li>{bar.map((n) => `${n.places.map((p) => `string ${p.string} ${p.fret ? `fret ${p.fret}` : 'open'}`).join(' with ')}, ${LENGTH[n.beats]}`).join('; ')}.</li>
+      ))}
+    </ol>
+  </details>
+  <nav class="lesson-nav" aria-label="Etudes">
+    {previous && <a href={`${base}/${previous.slug}/`}><span>Previous</span><strong>{previous.title}</strong></a>}
+    {next && <a class="next" href={`${base}/${next.slug}/`}><span>Next</span><strong>{next.title}</strong></a>}
+  </nav>
+</Base>

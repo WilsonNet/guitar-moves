@@ -1,0 +1,30 @@
+---
+import Base from '@/layouts/Base.astro';
+import { ETUDES, formatDuration, totalBeats } from '@/lib/etudes';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="First position etudes" section="etudes"
+  description="Six short guitar etudes in first position, to sight-read from standard notation, with playback.">
+  <h1>First position etudes</h1>
+  <p class="lead">First position covers the open strings and the first four frets. These six pieces are for sight-reading: standard notation, with fingerings only where you need them. Read first, then check yourself with the playback.</p>
+  <ol class="lessons">
+    {ETUDES.map((e, i) => (
+      <li>
+        <a href={`${base}/first-position-etudes/${e.slug}/`}>
+          <b>{i + 1}</b>
+          <span class="lesson-name"><strong>{e.title}</strong><span>{e.summary}</span></span>
+          <span class="lesson-meta">{e.time.join('/')}<span>{e.bars.length} bars</span><span>{formatDuration(totalBeats(e) * 60 / e.tempo)}</span></span>
+        </a>
+      </li>
+    ))}
+  </ol>
+  <section class="tips">
+    <h2>Before you play</h2>
+    <dl>
+      <div><dt>Posture</dt><dd>Rest the guitar on your left leg for classical position, or on your right leg for a casual one. Keep your back straight.</dd></div>
+      <div><dt>Fretting hand</dt><dd>Curve your fingers and press just behind the fret. Keep your thumb behind the neck, roughly opposite the middle finger.</dd></div>
+      <div><dt>Picking hand</dt><dd>Use free stroke (tirando) for a lighter sound, or rest stroke (apoyando) for a fuller one.</dd></div>
+      <div><dt>Time</dt><dd>Start slower than you need to, with the metronome on. Five to ten minutes makes a good warm-up.</dd></div>
+    </dl>
+  </section>
+</Base>
